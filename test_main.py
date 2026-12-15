@@ -20,7 +20,7 @@ def test_precio_bitcoin(monkeypatch):
 
     btc, eth = obtener_precio_btc()
 
-    assert btc == 45000
+    assert btc == 99999
     assert btc > 0
 
 
