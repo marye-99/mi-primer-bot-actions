@@ -29,6 +29,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Ejecutar pruebas automatizadas
+        run: python -m pytest -v
+
       - name: Ejecutar script de actualizacion
         env:
           MI_CLAVE: ${{ secrets.API_KEY }}
