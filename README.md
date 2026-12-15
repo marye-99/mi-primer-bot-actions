@@ -6,8 +6,8 @@ Este repositorio se actualiza **automaticamente** usando **GitHub Actions** y Py
 
 | Criptomoneda | Precio USD |
 |---|---:|
-| Bitcoin (BTC) | $45,192.00 |
-| Ethereum (ETH) | $1,398.47 |
+| Bitcoin (BTC) | $45,082.00 |
+| Ethereum (ETH) | $1,395.17 |
 
 ## Clima actual - Lima, Peru
 
@@ -25,4 +25,4 @@ Este repositorio se actualiza **automaticamente** usando **GitHub Actions** y Py
 
 ---
 
-*Ultima actualizacion automatica: 2026-12-15 22:02:17 UTC*
+*Ultima actualizacion automatica: 2026-12-15 22:03:08 UTC*
