@@ -1,4 +1,5 @@
 import os
+import csv
 import requests
 from datetime import datetime, timezone
 
@@ -45,7 +46,9 @@ def obtener_clima():
             url, params=parametros, timeout=10
         )
     except requests.RequestException:
-        raise RuntimeError("Error de conexion con OpenWeatherMap") from None
+        raise RuntimeError(
+            "Error de conexion con OpenWeatherMap"
+        ) from None
 
     if respuesta.status_code != 200:
         raise RuntimeError(
@@ -62,42 +65,90 @@ def obtener_clima():
     return temperatura, humedad, descripcion, sensacion
 
 
+# Guardar historial de datos
+def guardar_historial(
+    fecha, btc, eth, temperatura,
+    humedad, descripcion, sensacion,
+    ruta="historial.csv"
+):
+    tiene_datos = os.path.exists(ruta) and os.path.getsize(ruta) > 0
+
+    with open(ruta, "a", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+
+        if not tiene_datos:
+            escritor.writerow([
+                "fecha_utc",
+                "bitcoin_usd",
+                "ethereum_usd",
+                "temperatura_c",
+                "humedad_pct",
+                "condicion_climatica",
+                "sensacion_termica_c"
+            ])
+
+        escritor.writerow([
+            fecha,
+            btc,
+            eth,
+            temperatura,
+            humedad,
+            descripcion,
+            sensacion
+        ])
+
+    print("Registro guardado en historial.csv")
+
+
 # Generar reporte automatico
 def actualizar_readme():
     btc, eth = obtener_precio_btc()
 
     temperatura, humedad, descripcion, sensacion = obtener_clima()
 
-    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    ahora = datetime.now(timezone.utc).strftime(
+        "%Y-%m-%d %H:%M:%S UTC"
+    )
 
-    contenido = f"""# Monitor Automatico de Criptomonedas y Clima
+    guardar_historial(
+        ahora, btc, eth, temperatura,
+        humedad, descripcion, sensacion
+    )
 
-Este repositorio se actualiza **automaticamente** usando **GitHub Actions** y Python.
+    contenido = f"""# Monitor Automático de Criptomonedas y Clima
 
-## Cotizacion de criptomonedas
+Este repositorio se actualiza **automáticamente** usando **GitHub Actions** y Python.
+
+## Cotización de criptomonedas
 
 | Criptomoneda | Precio USD |
 |---|---:|
 | Bitcoin (BTC) | ${btc:,.2f} |
 | Ethereum (ETH) | ${eth:,.2f} |
 
-## Clima actual - Lima, Peru
+## Clima actual - Lima, Perú
 
 | Indicador | Valor |
 |---|---|
 | Temperatura | {temperatura} °C |
-| Sensacion termica | {sensacion} °C |
+| Sensación térmica | {sensacion} °C |
 | Humedad | {humedad}% |
-| Condicion climatica | {descripcion.capitalize()} |
+| Condición climática | {descripcion.capitalize()} |
 
-## Fuentes de informacion
+## Historial de datos
+
+Los datos de cada ejecución se almacenan en el siguiente archivo:
+
+[Consultar historial CSV](historial.csv)
+
+## Fuentes de información
 
 - CoinGecko API
 - OpenWeatherMap API
 
 ---
 
-*Ultima actualizacion automatica: {ahora}*
+*Última actualización automática: {ahora}*
 """
 
     with open("README.md", "w", encoding="utf-8") as archivo:
