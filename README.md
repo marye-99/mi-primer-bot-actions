@@ -1,28 +1,34 @@
-# Monitor Automatico de Criptomonedas y Clima
+# Monitor Automático de Criptomonedas y Clima
 
-Este repositorio se actualiza **automaticamente** usando **GitHub Actions** y Python.
+Este repositorio se actualiza **automáticamente** usando **GitHub Actions** y Python.
 
-## Cotizacion de criptomonedas
+## Cotización de criptomonedas
 
 | Criptomoneda | Precio USD |
 |---|---:|
-| Bitcoin (BTC) | $45,143.00 |
-| Ethereum (ETH) | $1,399.31 |
+| Bitcoin (BTC) | $45,177.00 |
+| Ethereum (ETH) | $1,400.60 |
 
-## Clima actual - Lima, Peru
+## Clima actual - Lima, Perú
 
 | Indicador | Valor |
 |---|---|
 | Temperatura | 27.92 °C |
-| Sensacion termica | 29.9 °C |
+| Sensación térmica | 29.9 °C |
 | Humedad | 65% |
-| Condicion climatica | Cielo claro |
+| Condición climática | Cielo claro |
 
-## Fuentes de informacion
+## Historial de datos
+
+Los datos de cada ejecución se almacenan en el siguiente archivo:
+
+[Consultar historial CSV](historial.csv)
+
+## Fuentes de información
 
 - CoinGecko API
 - OpenWeatherMap API
 
 ---
 
-*Ultima actualizacion automatica: 2026-12-15 22:14:48 UTC*
+*Última actualización automática: 2026-12-15 22:20:03 UTC*
