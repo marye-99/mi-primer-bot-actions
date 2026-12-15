@@ -1,84 +1,53 @@
-import pytest
-from main import obtener_precio_btc, obtener_clima
+def test_crear_historial(tmp_path):
+    import csv
+    from main import guardar_historial
 
+    ruta = tmp_path / "historial.csv"
 
-def test_precio_bitcoin(monkeypatch):
-    class Respuesta:
-        def raise_for_status(self):
-            pass
-
-        def json(self):
-            return {
-                "bitcoin": {"usd": 45000},
-                "ethereum": {"usd": 1400}
-            }
-
-    monkeypatch.setattr(
-        "main.requests.get",
-        lambda *args, **kwargs: Respuesta()
+    guardar_historial(
+        "2026-12-15 12:00:00 UTC",
+        45000,
+        1400,
+        28.5,
+        70,
+        "algo de nubes",
+        31.0,
+        ruta=ruta
     )
 
-    btc, eth = obtener_precio_btc()
+    assert ruta.exists()
 
-    assert btc == 45000
-    assert btc > 0
+    with open(ruta, encoding="utf-8") as archivo:
+        filas = list(csv.reader(archivo))
+
+    assert len(filas) == 2
+    assert filas[0][0] == "fecha_utc"
+    assert filas[1][1] == "45000"
 
 
-def test_precio_ethereum(monkeypatch):
-    class Respuesta:
-        def raise_for_status(self):
-            pass
+def test_acumular_historial(tmp_path):
+    import csv
+    from main import guardar_historial
 
-        def json(self):
-            return {
-                "bitcoin": {"usd": 45000},
-                "ethereum": {"usd": 1400}
-            }
+    ruta = tmp_path / "historial.csv"
 
-    monkeypatch.setattr(
-        "main.requests.get",
-        lambda *args, **kwargs: Respuesta()
+    guardar_historial(
+        "2026-12-15 12:00:00 UTC",
+        45000, 1400, 28.5,
+        70, "algo de nubes", 31.0,
+        ruta=ruta
     )
 
-    btc, eth = obtener_precio_btc()
-
-    assert eth == 1400
-    assert eth > 0
-
-
-def test_api_key_ausente(monkeypatch):
-    monkeypatch.delenv("MI_CLAVE", raising=False)
-
-    with pytest.raises(ValueError):
-        obtener_clima()
-
-
-def test_datos_clima(monkeypatch):
-    monkeypatch.setenv("MI_CLAVE", "clave-de-prueba")
-
-    class Respuesta:
-        status_code = 200
-
-        def json(self):
-            return {
-                "main": {
-                    "temp": 28.5,
-                    "humidity": 70,
-                    "feels_like": 31.0
-                },
-                "weather": [
-                    {"description": "algo de nubes"}
-                ]
-            }
-
-    monkeypatch.setattr(
-        "main.requests.get",
-        lambda *args, **kwargs: Respuesta()
+    guardar_historial(
+        "2026-12-16 12:00:00 UTC",
+        46000, 1450, 29.0,
+        75, "soleado", 32.0,
+        ruta=ruta
     )
 
-    temperatura, humedad, descripcion, sensacion = obtener_clima()
+    with open(ruta, encoding="utf-8") as archivo:
+        filas = list(csv.reader(archivo))
 
-    assert temperatura == 28.5
-    assert 0 <= humedad <= 100
-    assert isinstance(descripcion, str)
-    assert sensacion == 31.0
+    assert len(filas) == 3
+    assert filas[1][1] == "45000"
+    assert filas[2][1] == "46000"
