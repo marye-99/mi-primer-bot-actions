@@ -6,17 +6,17 @@ Este repositorio se actualiza **automáticamente** usando **GitHub Actions** y P
 
 | Criptomoneda | Precio USD |
 |---|---:|
-| Bitcoin (BTC) | $49,786.00 |
-| Ethereum (ETH) | $1,584.26 |
+| Bitcoin (BTC) | $49,255.00 |
+| Ethereum (ETH) | $1,582.75 |
 
 ## Clima actual - Lima, Perú
 
 | Indicador | Valor |
 |---|---|
-| Temperatura | 27 °C |
-| Sensación térmica | 29.55 °C |
-| Humedad | 78% |
-| Condición climática | Nubes dispersas |
+| Temperatura | 29.21 °C |
+| Sensación térmica | 33.19 °C |
+| Humedad | 70% |
+| Condición climática | Algo de nubes |
 
 ## Historial de datos
 
@@ -31,4 +31,4 @@ Los datos de cada ejecución se almacenan en el siguiente archivo:
 
 ---
 
-*Última actualización automática: 2026-12-30 23:24:23 UTC*
+*Última actualización automática: 2026-12-31 19:37:09 UTC*
